@@ -2,13 +2,11 @@
 
 Demo how to use llm api.
 
-## Local Environment
+## Docker Environment
 
-### Prepare
 ~~~ shell
-python -m venv .venv
-source .venv/bin/activate
-pip install --upgrade pip
-pip install -r requirements.txt
+docker run --name llm-demo -it --rm --gpus all \
+           -v $HOME/.cache:/home/devel/.cache \
+           -v $PWD:/workspaces/llama-index \
+           jianshao/llm-app-dev:latest bash
 ~~~
-
